@@ -31,9 +31,10 @@ Real 8,760-hour AC arrays retrieved from NREL PVWatts v8.5.0 (`NSRDB PSM V3 GOES
 - Sacramento, CA (38.58 N, 121.49 W, station `131636.csv`, 20 deg tilt): South (`sacramento_south.json`, 12,929.6 kWh/yr).
 
 ### 2. Residential Load-Profile Generator (`generate_load_hourly`)
-- Base diurnal weekday/weekend curves shaped from NREL ResStock + monthly seasonal multipliers + summer central-AC curve.
+- Synthetic base diurnal weekday/weekend curves: hand-specified hourly shapes with a ResStock-informed pattern [21]. The generator reads no ResStock data and is not calibrated to ResStock. Monthly seasonal multipliers and a summer central-AC curve are applied on top.
 - Seeded daily (`N(1.0, 0.10)`, clipped `[0.72, 1.35]`) and hourly (`N(1.0, 0.08)`, clipped `[0.75, 1.30]`) variation (`seed=303` MI, `seed=404` CA), rescaled exactly to `9,600 kWh/yr` (MI) or `10,500 kWh/yr` (CA).
 - Smart load shift moves `22%` of morning/evening load (hours 6 to 8 and 17 to 20) evenly into midday solar hours (11 to 14).
+- Daytime EV scenarios apply EV charging only. Appliance shifting is a separate option (`smart_shift=True`) and is reported in scenarios labeled `+ shift`. California high self-use is full daytime EV charging plus appliance shifting, matching Michigan `Current + Full EV + shift`.
 - EV overlay adds `3,600 kWh/yr` ON TOP of base load (`9.863 kWh/day`, total `13,200 kWh/yr` MI / `14,100 kWh/yr` CA), charging 10:00 to 14:00 on home days and 00:00 to 04:00 on commute days across 4 availability tiers: 0% overnight, 29% weekends, 57% hybrid (2 WFH weekdays + weekends), and 100% full daytime.
 
 ### 3. Battery Dispatch Rules (`run_hourly_dispatch`)

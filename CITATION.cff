@@ -8,7 +8,7 @@ authors:
     city: "Commerce Township"
     region: "Michigan"
     country: "US"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 license: "MIT"
 repository-code: "https://github.com/rohanrepale/michigan-residential-solar-feasibility"

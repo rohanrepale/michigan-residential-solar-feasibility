@@ -80,7 +80,7 @@ pv_ca_south = load_pvwatts_hourly("sacramento_south.json")
 
 
 # ---------------------------------------------------------------------------
-# 3. REFERENCE RESIDENTIAL HOURLY LOAD GENERATOR
+# 3. SYNTHETIC RESIDENTIAL HOURLY LOAD GENERATOR (ResStock-informed shape, synthetic)
 #    Base load: 9,600 kWh/yr (MI, gas-heated) or 10,500 kWh/yr (CA).
 #    Noise: seeded daily normal (mean 1.0, sd 0.10, clipped [0.72, 1.35]) and
 #           hourly normal (mean 1.0, sd 0.08, clipped [0.75, 1.30]), rescaled to exact annual_kwh.
@@ -155,10 +155,17 @@ def generate_load_hourly(annual_kwh=9600.0, climate="MI", ev_kwh=0.0,
 
 load_mi_base      = generate_load_hourly(9600.0, "MI", ev_kwh=0.0,    daytime_days=[],                   smart_shift=False, seed=303)
 load_mi_ev_night  = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[],                   smart_shift=False, seed=303)
-load_mi_ev_wknd   = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[5, 6],               smart_shift=True,  seed=303)
-load_mi_ev_hybrid = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 4, 5, 6],         smart_shift=True,  seed=303)
-load_mi_ev_full   = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 1, 2, 3, 4, 5, 6], smart_shift=True,  seed=303)
+# Daytime EV cases below are EV charging ONLY (no appliance smart shift), so the EV effect is isolated.
+load_mi_ev_wknd   = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[5, 6],               smart_shift=False, seed=303)
+load_mi_ev_hybrid = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 4, 5, 6],         smart_shift=False, seed=303)
+load_mi_ev_full   = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 1, 2, 3, 4, 5, 6], smart_shift=False, seed=303)
+# Same EV cases WITH the 22% appliance smart shift, reported separately.
+load_mi_shift_only       = generate_load_hourly(9600.0, "MI", ev_kwh=0.0,    daytime_days=[],                   smart_shift=True,  seed=303)
+load_mi_ev_wknd_shift    = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[5, 6],               smart_shift=True,  seed=303)
+load_mi_ev_hybrid_shift  = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 4, 5, 6],         smart_shift=True,  seed=303)
+load_mi_ev_full_shift    = generate_load_hourly(9600.0, "MI", ev_kwh=3600.0, daytime_days=[0, 1, 2, 3, 4, 5, 6], smart_shift=True,  seed=303)
 load_ca_base      = generate_load_hourly(10500.0, "CA", ev_kwh=0.0,   daytime_days=[],                   smart_shift=False, seed=404)
+# California high self-use = full daytime EV charging PLUS the 22% appliance smart shift, matching Michigan Current + Full EV + shift.
 load_ca_high_su   = generate_load_hourly(10500.0, "CA", ev_kwh=3600.0, daytime_days=[0, 1, 2, 3, 4, 5, 6], smart_shift=True, seed=404)
 
 
@@ -224,6 +231,11 @@ def build_ca_iou_tariff(retail_scale=1.0):
 imp_dte_cur_ref, exp_dte_cur_ref, _ = build_dte_current_tariff(include_pscr_on_export=True)
 BASE_CAP_PRICE_KW_YR = 46.06
 DTE_CAT1_HOMES = 70363.0
+# PA 235 caps the DG program at 10% of average in-state peak load over the preceding 5 calendar years;
+# not less than 50% of that limit is reserved for Category-1 systems (<= 20 kW). The Category-1 reserve
+# (5% of peak, ~70,363 homes) is therefore a minimum allocation, not a cap. The full 10% limit equals
+# ~140,726 8 kW DC homes. DTE 2025 summer peak (11,258 MW) is used as a proxy for the 5-year average.
+PA235_FULL_CAP_HOMES = 2.0 * DTE_CAT1_HOMES
 
 
 def run_hourly_dispatch(pv_hourly, load_hourly, battery_kwh=0.0, battery_kw=5.0,
@@ -399,6 +411,7 @@ def simulate_scenario(name, pv_hourly, load_hourly, imp_rate, exp_rate,
 
     cost_shift_curr_dte = net_cost_shift_per_solar * (11672.0 / (2000000.0 - 11672.0))
     cost_shift_pa235_cat1 = net_cost_shift_per_solar * (DTE_CAT1_HOMES / (2000000.0 - DTE_CAT1_HOMES))
+    cost_shift_pa235_full = net_cost_shift_per_solar * (PA235_FULL_CAP_HOMES / (2000000.0 - PA235_FULL_CAP_HOMES))
     cost_shift_10pct_cust = net_cost_shift_per_solar * (0.10 / 0.90)
 
     return {
@@ -426,6 +439,7 @@ def simulate_scenario(name, pv_hourly, load_hourly, imp_rate, exp_rate,
         "net_cost_shift_per_solar": round(net_cost_shift_per_solar, 2),
         "cost_shift_curr_dte_yr": round(cost_shift_curr_dte, 2),
         "cost_shift_pa235_cat1_yr": round(cost_shift_pa235_cat1, 2),
+        "cost_shift_pa235_full_yr": round(cost_shift_pa235_full, 2),
         "cost_shift_10pct_yr": round(cost_shift_10pct_cust, 2),
     }
 
@@ -436,13 +450,23 @@ def run_all_models():
     imp_cb, exp_cb, fee_cb = build_dte_cost_based_tariff(grid_fee_monthly=15.0, sum_peak_exp=0.260)
     imp_sub, exp_sub, fee_sub = build_dte_subsidized_tariff(grid_fee_monthly=15.0)
     imp_ca, exp_ca, _ = build_ca_iou_tariff(retail_scale=1.0)
-    imp_ca_eia, exp_ca_eia, _ = build_ca_iou_tariff(retail_scale=31.35 / 38.0)
+    # Scale the modeled California TOU imports so the base-load-weighted average equals the
+    # 2025 EIA statewide average residential rate (31.35 c/kWh). The denominator is derived
+    # from the modeled schedule and the California base load, not assumed.
+    imp_ca_ref, _, _ = build_ca_iou_tariff(retail_scale=1.0)
+    ca_base_avg_c_kwh = float(np.sum(load_ca_base * imp_ca_ref) / np.sum(load_ca_base)) * 100.0
+    imp_ca_eia, exp_ca_eia, _ = build_ca_iou_tariff(retail_scale=31.35 / ca_base_avg_c_kwh)
 
     core = [
         simulate_scenario("Current", pv_mi_south, load_mi_base, imp_cur, exp_cur, 2.87, basis_label="Verified input"),
         simulate_scenario("Current (excl. PSCR)", pv_mi_south, load_mi_base, imp_nops, exp_nops, 2.87, basis_label="Verified input", avoided_exp_rate=exp_nops),
         simulate_scenario("Current + Hybrid EV", pv_mi_south, load_mi_ev_hybrid, imp_cur, exp_cur, 2.87, basis_label="Assumption"),
         simulate_scenario("Current + Full EV", pv_mi_south, load_mi_ev_full, imp_cur, exp_cur, 2.87, basis_label="Assumption"),
+        simulate_scenario("Current + Hybrid EV + shift", pv_mi_south, load_mi_ev_hybrid_shift, imp_cur, exp_cur, 2.87, basis_label="Assumption"),
+        simulate_scenario("Current + Full EV + shift", pv_mi_south, load_mi_ev_full_shift, imp_cur, exp_cur, 2.87, basis_label="Assumption"),
+        # Lever cases WITH appliance shifting, kept in scenario_summary.csv for traceability (not shown in Table II).
+        simulate_scenario("Current + Hybrid EV + shift + levers ($2.87/W)", pv_mi_south, load_mi_ev_hybrid_shift, imp_cur, exp_cur, 2.87, basis_label="Illustrative target", rebate_dollars=4000.0),
+        simulate_scenario("Current + Hybrid EV + shift + levers ($2.00/W target)", pv_mi_south, load_mi_ev_hybrid_shift, imp_cur, exp_cur, 2.00, basis_label="Illustrative target", rebate_dollars=4000.0),
         simulate_scenario("Current + Battery", pv_mi_south, load_mi_base, imp_cur, exp_cur, 2.87, basis_label="Assumption",
                           battery_kwh=13.5, battery_kw=5.0, battery_cost=12000.0, battery_mode="self_use"),
         simulate_scenario("Cost-based", pv_mi_south, load_mi_base, imp_cb, exp_cb, 2.87, basis_label="Assumption", extra_fixed_annual_fee=fee_cb),
@@ -481,10 +505,11 @@ def run_all_models():
         ("DTE volumetric delivery charge", "10.7017", "c/kWh", "DTE Schedule D1.11 [7]", "2026-12-30", "Verified input"),
         ("Installed PV cash price (MI / CA)", "$2.87 / $2.54", "$/W DC", "EnergySage Dec. 2026 [26]", "2026-12-30", "Verified input"),
         ("MISO PY 2026/27 PRA / Zone 7 CONE", "$46.06 / $137.51", "$/kW-yr", "MISO [11] / MPSC U-21907 [12]", "2026-12-30", "Verified input"),
-        ("DTE 2025 summer peak / PA 235 Cat-1 cap", "11,258 / 563", "MW (~70,363 homes)", "EIA-861 [2] / PA 235 [6]", "2026-12-30", "Verified input"),
+        ("DTE 2025 summer peak (proxy)", "11,258", "MW", "EIA-861 [2]", "2026-12-30", "Verified input"),
+        ("PA 235 full 10% DG cap (proxy)", "1,126", "MW (~140,726 homes)", "PA 235 [6] / EIA-861 [2]", "2026-12-30", "Derived"),
         ("MI / CA 2025 avg. residential rate", "20.03 / 31.35", "c/kWh", "EIA Table 2.10 [24]", "2026-12-30", "Verified input"),
         ("MI 15-yr / 10-yr / 5-yr nominal CAGR", "3.22 / 3.34 / 4.26", "%/yr", "EIA-861 Hist. 2010-2025 [25]", "2026-12-30", "Verified input"),
-        ("Reference base load (MI / CA)", "9,600 / 10,500", "kWh/yr", "ResStock shapes [21], ACS [20]", "2026-12-30", "Assumption"),
+        ("Synthetic base load (MI / CA)", "9,600 / 10,500", "kWh/yr", "ACS heating [20]; ResStock-informed [21]", "2026-12-30", "Assumption"),
         ("EV overlay & hybrid midday home share", "+3,600 / 57%", "kWh/yr / days", "Model design (0-100% sweep)", "2026-12-30", "Assumption"),
         ("Nominal discount / rate escalation", "5.0% / 2.5%", "%/yr (nominal)", "EIA CAGR bounds [25]", "2026-12-30", "Assumption"),
         ("PV degradation / Yr-13 inverter repl.", "0.5% / $2,000", "%/yr / $ nom.", "Standard PV lifecycle", "2026-12-30", "Assumption"),
@@ -498,7 +523,7 @@ def run_all_models():
 
     # Exact Table II (Main Economics)
     t2_order = [
-        "Current", "Current (excl. PSCR)", "Current + Hybrid EV", "Current + Full EV",
+        "Current", "Current (excl. PSCR)", "Current + Hybrid EV", "Current + Full EV", "Current + Hybrid EV + shift",
         "Current + Battery", "Cost-based", "Cost-based + Battery VPP",
         "Cost-based + Battery VPP (CONE)", "Current + levers ($2.87/W)",
         "Current + levers ($2.00/W target)", "Cost-based + levers ($2.00/W target)",
@@ -521,7 +546,7 @@ def run_all_models():
     df_t3 = df_core.set_index("scenario").loc[t3_order].reset_index()[
         ["scenario", "peak_red_16_20_kw", "delivery_rev_lost", "export_overpayment",
          "vpp_payment_yr1", "fixed_fee_yr1", "avoided_cap_val", "net_cost_shift_per_solar",
-         "cost_shift_pa235_cat1_yr", "cost_shift_10pct_yr", "npv_25yr"]
+         "cost_shift_pa235_full_yr", "cost_shift_10pct_yr", "npv_25yr"]
     ]
     df_t3.to_csv(os.path.join(OUT_DIR, "table3_cost_shift.csv"), index=False)
 
@@ -536,6 +561,10 @@ def run_all_models():
         simulate_scenario("Current + EV Weekends (29% day)", pv_mi_south, load_mi_ev_wknd, imp_cur, exp_cur, 2.87),
         simulate_scenario("Current + Hybrid EV (57% day)", pv_mi_south, load_mi_ev_hybrid, imp_cur, exp_cur, 2.87),
         simulate_scenario("Current + Full EV (100% day)", pv_mi_south, load_mi_ev_full, imp_cur, exp_cur, 2.87),
+        simulate_scenario("Current + appliance shift only", pv_mi_south, load_mi_shift_only, imp_cur, exp_cur, 2.87),
+        simulate_scenario("Current + EV Weekends + shift", pv_mi_south, load_mi_ev_wknd_shift, imp_cur, exp_cur, 2.87),
+        simulate_scenario("Current + Hybrid EV + shift", pv_mi_south, load_mi_ev_hybrid_shift, imp_cur, exp_cur, 2.87),
+        simulate_scenario("Current + Full EV + shift", pv_mi_south, load_mi_ev_full_shift, imp_cur, exp_cur, 2.87),
     ]
     pd.DataFrame(orient_ev)[
         ["scenario", "annual_load_kwh", "self_use_pct", "annual_saving_yr1",
@@ -566,7 +595,7 @@ def run_all_models():
                                           extra_fixed_annual_fee=fee_cb, battery_kwh=13.5, battery_cost=12000.0,
                                           battery_mode="peak_export", vpp_per_kw_yr=cap_v, vpp_incremental_only=True, avoided_cap_per_kw_yr=cap_v))
     pd.DataFrame(cap_sens)[
-        ["scenario", "vpp_payment_yr1", "avoided_cap_val", "npv_25yr", "net_cost_shift_per_solar", "cost_shift_pa235_cat1_yr", "cost_shift_10pct_yr"]
+        ["scenario", "vpp_payment_yr1", "avoided_cap_val", "npv_25yr", "net_cost_shift_per_solar", "cost_shift_pa235_full_yr", "cost_shift_10pct_yr"]
     ].to_csv(os.path.join(OUT_DIR, "sensitivity_capacity.csv"), index=False)
 
     # Hourly sample profiles for Figure 2

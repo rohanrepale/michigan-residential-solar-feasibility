@@ -1,13 +1,13 @@
-scenario,vpp_payment_yr1,avoided_cap_val,npv_25yr,net_cost_shift_per_solar,cost_shift_pa235_cat1_yr,cost_shift_10pct_yr
-Current | PY26/27 PRA ($46.06/kW-yr),0.0,46.83,3443.68,385.37,14.05,42.82
-Cost-based | PY26/27 PRA ($46.06/kW-yr),0.0,46.83,233.31,208.16,7.59,23.13
-Cost-based + Battery VPP | PY26/27 PRA ($46.06/kW-yr),109.59,156.42,-8261.75,525.85,19.17,58.43
-Current | PY25/26 PRA ($79.07/kW-yr),0.0,80.39,3443.68,351.81,12.83,39.09
-Cost-based | PY25/26 PRA ($79.07/kW-yr),0.0,80.39,233.31,174.6,6.37,19.4
-Cost-based + Battery VPP | PY25/26 PRA ($79.07/kW-yr),188.12,268.52,-6984.08,492.29,17.95,54.7
-Current | Midpoint ($100/kW-yr),0.0,101.67,3443.68,330.53,12.05,36.73
-Cost-based | Midpoint ($100/kW-yr),0.0,101.67,233.31,153.32,5.59,17.04
-Cost-based + Battery VPP | Midpoint ($100/kW-yr),237.92,339.59,-6173.98,471.01,17.18,52.33
-Current | PY26/27 CONE ($137.51/kW-yr),0.0,139.81,3443.68,292.4,10.66,32.49
-Cost-based | PY26/27 CONE ($137.51/kW-yr),0.0,139.81,233.31,115.18,4.2,12.8
-Cost-based + Battery VPP | PY26/27 CONE ($137.51/kW-yr),327.16,466.97,-4722.14,432.87,15.78,48.1
+scenario,vpp_payment_yr1,avoided_cap_val,npv_25yr,net_cost_shift_per_solar,cost_shift_pa235_full_yr,cost_shift_10pct_yr
+Current | PY26/27 PRA ($46.06/kW-yr),0.0,46.83,3443.68,385.37,29.17,42.82
+Cost-based | PY26/27 PRA ($46.06/kW-yr),0.0,46.83,233.31,208.16,15.76,23.13
+Cost-based + Battery VPP | PY26/27 PRA ($46.06/kW-yr),109.59,156.42,-8261.75,525.85,39.8,58.43
+Current | PY25/26 PRA ($79.07/kW-yr),0.0,80.39,3443.68,351.81,26.63,39.09
+Cost-based | PY25/26 PRA ($79.07/kW-yr),0.0,80.39,233.31,174.6,13.22,19.4
+Cost-based + Battery VPP | PY25/26 PRA ($79.07/kW-yr),188.12,268.52,-6984.08,492.29,37.26,54.7
+Current | Midpoint ($100/kW-yr),0.0,101.67,3443.68,330.53,25.02,36.73
+Cost-based | Midpoint ($100/kW-yr),0.0,101.67,233.31,153.32,11.6,17.04
+Cost-based + Battery VPP | Midpoint ($100/kW-yr),237.92,339.59,-6173.98,471.01,35.65,52.33
+Current | PY26/27 CONE ($137.51/kW-yr),0.0,139.81,3443.68,292.4,22.13,32.49
+Cost-based | PY26/27 CONE ($137.51/kW-yr),0.0,139.81,233.31,115.18,8.72,12.8
+Cost-based + Battery VPP | PY26/27 CONE ($137.51/kW-yr),327.16,466.97,-4722.14,432.87,32.76,48.1

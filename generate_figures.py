@@ -100,7 +100,7 @@ def build_all_figures():
     ax.axvspan(16, 20, color=C_AMBER, alpha=0.18, label="Summer Peak Window (16:00 to 20:00)")
     ax.plot(h, df_hr["sum_pv_south"], color=C_GOLD, lw=2.1, label="PV South (180 deg)")
     ax.plot(h, df_hr["sum_pv_west"], color=C_AMBER, lw=1.8, ls="--", label="PV West (270 deg)")
-    ax.plot(h, df_hr["sum_load"], color=C_NAVY, lw=2.0, label="Reference Home Load")
+    ax.plot(h, df_hr["sum_load"], color=C_NAVY, lw=2.0, label="Synthetic Home Load")
     ax.fill_between(h, np.minimum(df_hr["sum_pv_south"], df_hr["sum_load"]), df_hr["sum_pv_south"],
                     where=(df_hr["sum_pv_south"] > df_hr["sum_load"]), color=C_GOLD, alpha=0.22)
     ax.set_title("(a) Typical Summer Weekday (July)"); ax.set_xlabel("Hour of Day (Local Time)")
@@ -114,7 +114,7 @@ def build_all_figures():
     ax.set_xlim(0, 23); ax.set_xticks([0, 4, 8, 12, 16, 20, 23])
     handles, labels_l = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels_l, loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=4, fontsize=7.0, frameon=True)
-    fig.suptitle("Fig. 2. Detroit 8 kW DC NREL PVWatts v8.5.0 Hourly Production vs. Reference Load", fontsize=9.2, fontweight="bold", y=1.08)
+    fig.suptitle("Fig. 2. Detroit 8 kW DC NREL PVWatts v8.5.0 Hourly Production vs. Synthetic Load", fontsize=9.2, fontweight="bold", y=1.08)
     plt.tight_layout(rect=[0, 0, 1, 0.90])
     fig.savefig(os.path.join(FIG_DIR, "fig2_hourly_profiles.png"))
     plt.close(fig)
@@ -124,7 +124,7 @@ def build_all_figures():
     bars = [
         ("Current\n(38.5% SU)\n$2.87/W",          "Current",                              C_NAVY),
         ("California\nbase\n$2.54/W",            "California base",                      C_AMBER),
-        ("Current +\nFull EV\n$2.87/W",          "Current + Full EV",                    C_BLUE),
+        ("Current +\nFull EV + shift\n$2.87/W", "Current + Full EV + shift",                    C_BLUE),
         ("California\nhigh SU\n$2.54/W",         "California high self-use",             "#D95F3B"),
         ("Cost-based\n(PV only)\n$2.87/W",       "Cost-based",                           C_GRAY),
         ("Current +\nlevers\n($2.87/W)",         "Current + levers ($2.87/W)",           "#3A7CA5"),
@@ -197,7 +197,7 @@ def build_all_figures():
 
     labels5 = [
         "Current\n($2.87/W)",
-        "Step 1:\nHybrid EV\n(57% days)",
+        "Step 1:\nHybrid EV only\n(57% days)",
         "Step 2:\n$4k rebate\n(@ $2.87/W)",
         "Current +\nlevers\n($2.87/W)",
         "Step 3:\n$2.00/W\ntarget",
@@ -223,7 +223,7 @@ def build_all_figures():
     ax.text(7.45, 8.35, "8-yr threshold", color=C_AMBER, fontsize=6.9, ha="right", fontweight="bold")
     ax.set_xticks(x5); ax.set_xticklabels(labels5, fontsize=6.6)
     ax.set_ylabel("Simple Cash Payback Period (Years)"); ax.set_ylim(0, 16.8)
-    ax.set_title(r"Fig. 5. Payback Path: Current + levers (\$2.87/W = 10.5 yr) vs. Illustrative \$2.00/W Target (6.6 yr)", pad=9)
+    ax.set_title(r"Fig. 5. Payback Path: Current + levers (\$2.87/W = 10.8 yr) vs. Illustrative \$2.00/W Target (6.8 yr)", pad=9)
     fig.savefig(os.path.join(FIG_DIR, "fig5_multilever_waterfall.png"))
     plt.close(fig)
 
