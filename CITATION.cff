@@ -12,6 +12,11 @@ version: "1.0.0"
 date-released: "2026-12-30"
 license: "MIT"
 repository-code: "https://github.com/rohanrepale/michigan-residential-solar-feasibility"
+doi: "10.5281/zenodo.25821990"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25821990"
+    description: "The concept DOI for all versions of this replication package."
 keywords:
   - "distributed generation"
   - "residential solar"

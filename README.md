@@ -1,5 +1,9 @@
 # Replication Package: Feasibility of Residential Solar Panel Ownership in Michigan
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25821990.svg)](https://doi.org/10.5281/zenodo.25821990)
+
+**How to cite:** Repale, R. (2026). Feasibility of Residential Solar Panel Ownership in Michigan: Homeowner Economics, Utility Peak Impact, and Tariff Design (Replication Package). Zenodo. https://doi.org/10.5281/zenodo.25821990
+
 **Repository:** https://github.com/rohanrepale/michigan-residential-solar-feasibility  
 **Author:** Rohan Repale (Commerce Township, Michigan, USA; rohanrepale@gmail.com)  
 **Environment:** Python 3.13.5 (pinned dependencies in `requirements.txt`)  
