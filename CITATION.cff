@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this simulation model or dataset, please cite it as below."
+title: "Feasibility of Residential Solar Panel Ownership in Michigan: Homeowner Economics, Utility Peak Impact, and Tariff Design (Replication Package)"
+authors:
+  - family-names: "Repale"
+    given-names: "Rohan"
+    email: "rohanrepale@gmail.com"
+    city: "Commerce Township"
+    region: "Michigan"
+    country: "US"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: "MIT"
+repository-code: "https://github.com/rohanrepale/michigan-residential-solar-feasibility"
+keywords:
+  - "distributed generation"
+  - "residential solar"
+  - "Michigan"
+  - "MISO capacity auction"
+  - "Public Act 235"
+  - "utility cost shift"
+  - "battery storage"
+  - "time-of-use tariffs"

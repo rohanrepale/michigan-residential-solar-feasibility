@@ -1,0 +1,10 @@
+scenario,annual_load_kwh,self_use_pct,annual_saving_yr1,simple_payback_1d,npv_25yr,peak_red_16_20_kw,cost_shift_10pct_yr
+"Current (South, 180 deg)",9600.0,38.5,1600.29,14.4,3443.68,1.02,42.82
+"Current (Southwest, 225 deg)",9600.0,41.5,1570.34,14.6,2929.63,1.59,40.97
+"Current (West, 270 deg)",9600.0,47.3,1434.43,16.0,597.04,1.85,39.21
+"Cost-based (South, 180 deg)",9600.0,38.5,1423.08,16.1,233.31,1.02,23.13
+"Cost-based (West, 270 deg)",9600.0,47.3,1266.95,18.1,-2446.16,1.85,20.6
+Current + EV Overnight (0% day),13200.0,38.5,1600.29,14.4,3443.68,1.02,42.82
+Current + EV Weekends (29% day),13200.0,50.6,1739.26,13.2,5828.56,1.02,57.91
+Current + Hybrid EV (57% day),13200.0,56.9,1811.19,12.7,7063.08,1.02,65.71
+Current + Full EV (100% day),13200.0,66.2,1918.29,12.0,8901.2,1.02,77.34

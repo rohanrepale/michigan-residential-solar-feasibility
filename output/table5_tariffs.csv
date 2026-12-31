@@ -1,0 +1,4 @@
+tariff,off_peak_exp,win_peak_15_19,sum_15_16,sum_16_19,sum_19_20,grid_fee,battery_rule
+Current,10.59 c/kWh,12.20 c/kWh,16.28 c/kWh,16.28 c/kWh,10.59 c/kWh,$0/mo,Self-use dispatch
+Cost-based,10.59 c/kWh,12.20 c/kWh,16.28 c/kWh,26.00 c/kWh,26.00 c/kWh,$15/mo,Solar-only (UL 1741)
+Subsidized,14.00 c/kWh,18.00 c/kWh,32.00 c/kWh,32.00 c/kWh,45.00 c/kWh,$15/mo,Solar-only (UL 1741)

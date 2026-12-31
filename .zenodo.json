@@ -1,0 +1,23 @@
+{
+  "title": "Feasibility of Residential Solar Panel Ownership in Michigan: Homeowner Economics, Utility Peak Impact, and Tariff Design (Replication Package)",
+  "upload_type": "software",
+  "description": "8,760-hour residential solar PV, battery storage, and five-term utility cost-shift simulation code, raw NREL PVWatts v8.5.0 hourly JSON inputs for Detroit and Sacramento, ResStock-calibrated load generator, and figure generation scripts.",
+  "creators": [
+    {
+      "name": "Repale, Rohan",
+      "affiliation": "Independent Researcher, Commerce Township, Michigan, USA"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "distributed generation",
+    "Michigan solar economics",
+    "MISO capacity auction",
+    "Public Act 235",
+    "Rider 18",
+    "time-of-use tariffs",
+    "utility cost-shift accounting",
+    "battery replacement"
+  ],
+  "version": "1.0.0"
+}

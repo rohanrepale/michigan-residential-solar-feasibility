@@ -1,0 +1,19 @@
+scenario,basis,total_capex,self_use_pct,blended_value_c_kwh,annual_saving_yr1,simple_payback_1d,escalated_payback_1d,npv_25yr,irr_pct
+Current,Verified input,22960.0,38.5,15.27,1600.29,14.4,13.7,3443.68,6.33
+Current (excl. PSCR),Verified input,22960.0,38.5,14.12,1479.38,15.5,14.7,1368.52,5.54
+Current + Hybrid EV,Assumption,22960.0,56.9,17.28,1811.19,12.7,11.4,7063.08,7.64
+Current + Full EV,Assumption,22960.0,66.2,18.3,1918.29,12.0,10.8,8901.2,8.28
+Current + Battery,Assumption,34960.0,67.4,18.33,1920.88,18.2,19.2,-7053.22,3.02
+Cost-based,Assumption,22960.0,38.5,13.58,1423.08,16.1,15.3,233.31,5.09
+Cost-based + Battery VPP,Assumption,34960.0,63.7,17.81,1866.72,18.7,19.8,-8261.75,2.64
+Cost-based + Battery VPP (CONE),Verified input,34960.0,63.7,19.89,2084.3,16.8,18.1,-4722.14,3.69
+Current + levers ($2.87/W),Illustrative target,18960.0,56.9,17.28,1811.19,10.5,9.6,11063.08,9.78
+Current + levers ($2.00/W target),Illustrative target,12000.0,56.9,17.28,1811.19,6.6,6.3,18023.08,16.16
+Cost-based + levers ($2.00/W target),Illustrative target,12000.0,56.9,15.59,1634.07,7.3,6.9,14814.29,14.43
+California base,Verified input,20320.0,36.4,15.92,2057.91,9.9,9.1,13937.38,10.53
+California high self-use,Assumption,20320.0,65.2,23.17,2996.19,6.8,6.4,30040.09,15.93
+California 2025 EIA avg (base),Verified input,20320.0,36.4,13.74,1776.96,11.4,10.4,9115.62,8.75
+California 2025 EIA avg (high),Assumption,20320.0,65.2,19.45,2515.21,8.1,7.6,21785.56,13.24
+California + Battery,Assumption,32320.0,64.1,25.17,3254.96,9.9,9.4,17698.92,9.59
+Hypothetical $1.50/W (Current),Illustrative target,12000.0,38.5,15.27,1600.29,7.5,7.1,14403.68,14.17
+Hypothetical $1.50/W (California high),Illustrative target,12000.0,65.2,23.17,2996.19,4.0,3.9,38360.09,26.65

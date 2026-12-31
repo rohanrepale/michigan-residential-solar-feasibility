@@ -1,0 +1,9 @@
+scenario,peak_red_16_20_kw,delivery_rev_lost,export_overpayment,vpp_payment_yr1,fixed_fee_yr1,avoided_cap_val,net_cost_shift_per_solar,cost_shift_pa235_cat1_yr,cost_shift_10pct_yr,npv_25yr
+Current,1.02,432.2,0.0,0.0,0.0,46.83,385.37,14.05,42.82,3443.68
+Cost-based,1.02,432.2,2.79,0.0,180.0,46.83,208.16,7.59,23.13,233.31
+Cost-based (West),1.85,438.17,12.53,0.0,180.0,85.31,185.38,6.76,20.6,-2446.16
+Subsidized,1.02,432.2,246.78,0.0,180.0,46.83,452.16,16.49,50.24,4420.81
+Current + Battery,2.58,755.45,0.0,0.0,0.0,118.74,636.71,23.22,70.75,-7053.22
+Cost-based + Battery VPP,3.4,714.23,38.45,109.59,180.0,156.42,525.85,19.17,58.43,-8261.75
+Cost-based + Battery VPP (CONE),3.4,714.23,38.45,327.16,180.0,466.97,432.87,15.78,48.1,-4722.14
+Subsidized + Battery VPP,3.4,714.23,187.57,600.0,180.0,156.42,1165.39,42.5,129.49,2360.45

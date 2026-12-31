@@ -1,0 +1,17 @@
+parameter,value,unit,source,access_date,basis
+PV hourly output (Detroit / Sacramento),"10,481 / 12,930",kWh/yr (8 kW DC),NREL PVWatts v8.5.0 [10],2026-12-30,Verified input
+DTE D1.11 retail import (off / win / sum),21.54 / 23.15 / 27.24,c/kWh,DTE Rate Book U-21860 [7],2026-12-30,Verified input
+DTE Rider 18 export incl. PSCR,10.59 / 12.20 / 16.28,c/kWh,DTE Rider 18 [8],2026-12-30,Verified input
+DTE volumetric delivery charge,10.7017,c/kWh,DTE Schedule D1.11 [7],2026-12-30,Verified input
+Installed PV cash price (MI / CA),$2.87 / $2.54,$/W DC,EnergySage Dec. 2026 [26],2026-12-30,Verified input
+MISO PY 2026/27 PRA / Zone 7 CONE,$46.06 / $137.51,$/kW-yr,MISO [11] / MPSC U-21907 [12],2026-12-30,Verified input
+DTE 2025 summer peak / PA 235 Cat-1 cap,"11,258 / 563","MW (~70,363 homes)",EIA-861 [2] / PA 235 [6],2026-12-30,Verified input
+MI / CA 2025 avg. residential rate,20.03 / 31.35,c/kWh,EIA Table 2.10 [24],2026-12-30,Verified input
+MI 15-yr / 10-yr / 5-yr nominal CAGR,3.22 / 3.34 / 4.26,%/yr,EIA-861 Hist. 2010-2025 [25],2026-12-30,Verified input
+Reference base load (MI / CA),"9,600 / 10,500",kWh/yr,"ResStock shapes [21], ACS [20]",2026-12-30,Assumption
+EV overlay & hybrid midday home share,"+3,600 / 57%",kWh/yr / days,Model design (0-100% sweep),2026-12-30,Assumption
+Nominal discount / rate escalation,5.0% / 2.5%,%/yr (nominal),EIA CAGR bounds [25],2026-12-30,Assumption
+PV degradation / Yr-13 inverter repl.,"0.5% / $2,000",%/yr / $ nom.,Standard PV lifecycle,2026-12-30,Assumption
+Battery (13.5 kWh): CapEx / fade / Yr-13,$12k / 2.0% / $7k,$ / %/yr / $,NREL 2025 ATB (-26%) [13],2026-12-30,Assumption
+Cost-based fee / summer 16-20 export,$15/mo / 26.0,$/mo / c/kWh,Model design (<27.24c imp.),2026-12-30,Assumption
+Soft-cost target / state rebate / direct,$2.00 / $4k / $1.50,$/W / $ / $/W,Policy / hypothetical targets,2026-12-30,Illustrative target
